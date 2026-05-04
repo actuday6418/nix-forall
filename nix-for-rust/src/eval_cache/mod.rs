@@ -76,7 +76,7 @@ impl NixEvalState {
             return Err(anyhow::format_err!("Error while evaluating expression"));
           };
           db::insert_evaluation_output(&file_attribute, input_files.into_iter().collect(), &out)?;
-          Ok(output)
+          Ok(out.to_string())
         }
       }
     }
